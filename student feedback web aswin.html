@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SRM TRP Feedback Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial;
+ background:#f1f4fb;color:#222;
+ transition:.4s;
+}
+body.dark{background:#10172b;color:white}
+header{
+ background:linear-gradient(120deg,#111c42,#345bd5);
+ color:white;padding:25px;text-align:center;
+ animation:slide 1s;
+}
+header h1{margin:5px;font-size:27px}
+nav{
+ background:#17244b;padding:12px;
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:10px;
+ position:sticky;top:0;z-index:5;
+}
+nav button{
+ background:#344f9d;color:white;
+ border:0;padding:11px 16px;
+ border-radius:20px;cursor:pointer;
+ transition:.3s;
+}
+nav button:hover{
+ background:#648cff;transform:scale(1.08);
+}
+.container{
+ max-width:950px;margin:25px auto;padding:15px;
+}
+.card{
+ background:white;color:#222;
+ padding:25px;margin-bottom:20px;
+ border-radius:15px;
+ box-shadow:0 5px 20px #0002;
+ animation:fade 0.7s;
+}
+.dark .card{background:#202d4b;color:white}
+h2{color:#345bd5}
+.dark h2{color:#90adff}
+input,select,textarea{
+ width:100%;padding:12px;margin:9px 0;
+ border:1px solid #bbb;border-radius:8px;
+ font-size:15px;
+}
+button{
+ cursor:pointer;
+}
+.mainbtn{
+ background:#345bd5;color:white;
+ border:0;padding:12px 22px;
+ border-radius:8px;margin-top:10px;
+}
+.mainbtn:hover{background:#192e83}
+.page{display:none}
+.page.active{display:block;animation:fade .5s}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.stat{
+ background:linear-gradient(120deg,#345bd5,#7c61e8);
+ color:white;padding:22px;
+ border-radius:12px;text-align:center;
+}
+.stat h2{color:white}
+.stars span{
+ font-size:30px;cursor:pointer;color:#aaa;
+}
+.stars span.active{color:orange}
+.feedback{
+ padding:15px;background:#eaf0ff;
+ border-radius:10px;margin:12px 0;
+ color:#222;
+}
+footer{
+ text-align:center;background:#17244b;
+ color:white;padding:22px;margin-top:40px;
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes slide{
+ from{transform:translateY(-40px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+@media(max-width:600px){
+ .stats{grid-template-columns:1fr}
+ header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 SRM TRP ENGINEERING COLLEGE</h1>
+<p>Student Feedback Management Portal</p>
+<p>Learn • Share • Improve</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('student')">Student</button>
+<button onclick="showPage('faculty')">Faculty</button>
+<button onclick="showPage('facilities')">Facilities</button>
+<button onclick="showPage('events')">Events</button>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('history')">History</button>
+<button onclick="toggleTheme()">🌙 Theme</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="card">
+<h2>Welcome to SRM TRP!</h2>
+<h3>Your Feedback Makes a Difference</h3>
+<p>Share your ideas and experiences.
+Help us improve education and campus life.</p>
+<button class="mainbtn" onclick="showPage('student')">
+Give Feedback →
+</button>
+</div>
+
+<div class="stats">
+<div class="stat">
+<h2 id="totalHome">0</h2>
+<p>Total Feedback</p>
+</div>
+<div class="stat">
+<h2>5★</h2>
+<p>Rating System</p>
+</div>
+<div class="stat">
+<h2>24/7</h2>
+<p>Portal Access</p>
+</div>
+</div>
+</section>
+
+<!-- STUDENT -->
+<section id="student" class="page">
+<div class="card">
+<h2>Student Feedback Portal</h2>
+
+<form id="feedbackForm">
+<label>Student Name</label>
+<input id="name" required placeholder="Enter your name">
+
+<label>Register Number</label>
+<input id="reg" required placeholder="Enter register number">
+
+<label>Email ID</label>
+<input id="email" type="email" required placeholder="Email address">
+
+<label>Department</label>
+<select id="dept" required>
+<option value="">Select Department</option>
+<option>Information Technology</option>
+<option>Computer Science</option>
+<option>Electronics and Communication</option>
+<option>Electrical and Electronics</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+</select>
+
+<label>Year</label>
+<select id="year">
+<option>First Year</option>
+<option>Second Year</option>
+<option>Third Year</option>
+<option>Final Year</option>
+</select>
+
+<label>Feedback Category</label>
+<select id="category">
+<option>General Feedback</option>
+<option>Teaching</option>
+<option>Laboratory</option>
+<option>Classroom</option>
+<option>Library</option>
+<option>Hostel</option>
+<option>Other</option>
+</select>
+
+<label>Rate Your Experience</label>
+<div class="stars" id="stars">
+<span onclick="rate(1)">★</span>
+<span onclick="rate(2)">★</span>
+<span onclick="rate(3)">★</span>
+<span onclick="rate(4)">★</span>
+<span onclick="rate(5)">★</span>
+</div>
+
+<label>Your Suggestions</label>
+<textarea id="message" rows="5" required
+placeholder="Write your feedback..."></textarea>
+<p id="count">0 / 500 characters</p>
+
+<button class="mainbtn" type="submit">Submit Feedback</button>
+<button class="mainbtn" type="reset">Reset</button>
+</form>
+</div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="page">
+<div class="card">
+<h2>Faculty Feedback</h2>
+<label>Faculty Name</label>
+<input id="facultyName" placeholder="Enter faculty name">
+<label>Subject</label>
+<input id="subject" placeholder="Enter subject">
+<label>Teaching Quality</label>
+<select id="teaching">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>Needs Improvement</option>
+</select>
+<label>Comments</label>
+<textarea id="facultyComment"></textarea>
+<button class="mainbtn" onclick="savePortal('Faculty')">
+Submit Faculty Feedback
+</button>
+</div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="page">
+<div class="card">
+<h2>Campus Facilities Feedback</h2>
+<label>Select Facility</label>
+<select id="facility">
+<option>Computer Laboratory</option>
+<option>Library</option>
+<option>Classroom</option>
+<option>Hostel</option>
+<option>Canteen</option>
+<option>Transport</option>
+</select>
+<label>Experience</label>
+<select id="facilityRating">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>Poor</option>
+</select>
+<label>Suggestions</label>
+<textarea id="facilityComment"></textarea>
+<button class="mainbtn" onclick="savePortal('Facilities')">
+Submit
+</button>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="page">
+<div class="card">
+<h2>College Events Feedback</h2>
+<label>Event Name</label>
+<input id="eventName" placeholder="Enter event name">
+<label>Event Experience</label>
+<select id="eventRating">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>Poor</option>
+</select>
+<label>Your Opinion</label>
+<textarea id="eventComment"></textarea>
+<button class="mainbtn" onclick="savePortal('Events')">
+Submit
+</button>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<div class="card">
+<h2>Feedback Dashboard</h2>
+<div class="stats">
+<div class="stat">
+<h2 id="total">0</h2>
+<p>Total Responses</p>
+</div>
+<div class="stat">
+<h2 id="average">0</h2>
+<p>Average Rating</p>
+</div>
+<div class="stat">
+<h2 id="five">0</h2>
+<p>5 Star Ratings</p>
+</div>
+</div>
+<h3>Feedback Categories</h3>
+<div id="categories"></div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+<div class="card">
+<h2>Feedback History</h2>
+<input id="search" placeholder="Search feedback..."
+oninput="displayHistory()">
+<div id="historyList"></div>
+<button class="mainbtn" onclick="downloadCSV()">
+Download CSV
+</button>
+<button class="mainbtn" onclick="clearHistory()">
+Clear History
+</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+<h3>SRM TRP ENGINEERING COLLEGE</h3>
+<p>Student Feedback Management System</p>
+<p>Designed for Better Campus Experiences</p>
+</footer>
+
+<script>
+let rating=0;
+
+function getData(){
+return JSON.parse(localStorage.getItem("srmFeedback")||"[]");
+}
+
+function saveData(data){
+localStorage.setItem("srmFeedback",JSON.stringify(data));
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+updateDashboard();
+displayHistory();
+window.scrollTo(0,0);
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+function rate(n){
+rating=n;
+document.querySelectorAll("#stars span").forEach((s,i)=>{
+s.classList.toggle("active",i<n);
+});
+}
+
+document.getElementById("message").addEventListener("input",function(){
+document.getElementById("count").innerText=
+this.value.length+" / 500 characters";
+if(this.value.length>500)this.value=this.value.slice(0,500);
+});
+
+function addFeedback(item){
+let data=getData();
+data.push({...item,date:new Date().toLocaleString()});
+saveData(data);
+alert("Thank you! Feedback submitted successfully.");
+updateDashboard();
+displayHistory();
+}
+
+document.getElementById("feedbackForm").onsubmit=function(e){
+e.preventDefault();
+
+if(!rating){
+alert("Please select a star rating.");
+return;
+}
+
+addFeedback({
+name:name.value,
+reg:reg.value,
+email:email.value,
+dept:dept.value,
+year:year.value,
+category:category.value,
+rating:rating,
+message:message.value
+});
+
+this.reset();
+rating=0;
+document.querySelectorAll("#stars span").forEach(s=>s.classList.remove("active"));
+document.getElementById("count").innerText="0 / 500 characters";
+};
+
+function savePortal(type){
+let item={category:type,rating:0};
+
+if(type==="Faculty"){
+item.name=document.getElementById("facultyName").value;
+item.message=document.getElementById("facultyComment").value;
+item.subject=document.getElementById("subject").value;
+item.message+=" | Teaching: "+document.getElementById("teaching").value;
+}
+if(type==="Facilities"){
+item.name="Campus Student";
+item.message=document.getElementById("facilityComment").value;
+item.message+=" | Facility: "+document.getElementById("facility").value;
+item.message+=" | Rating: "+document.getElementById("facilityRating").value;
+}
+if(type==="Events"){
+item.name="Campus Student";
+item.message=document.getElementById("eventComment").value;
+item.message+=" | Event: "+document.getElementById("eventName").value;
+item.message+=" | Rating: "+document.getElementById("eventRating").value;
+}
+
+if(!item.message.trim()){
+alert("Please enter your feedback.");
+return;
+}
+addFeedback(item);
+}
+
+function updateDashboard(){
+let data=getData();
+let total=data.length;
+let rated=data.filter(x=>x.rating>0);
+let avg=rated.length?
+(rated.reduce((a,b)=>a+b.rating,0)/rated.length).toFixed(1):0;
+
+document.getElementById("total").innerText=total;
+document.getElementById("totalHome").innerText=total;
+document.getElementById("average").innerText=avg;
+document.getElementById("five").innerText=
+rated.filter(x=>x.rating===5).length;
+
+let groups={};
+data.forEach(x=>{
+groups[x.category]=(groups[x.category]||0)+1;
+});
+document.getElementById("categories").innerHTML=
+Object.entries(groups).map(([k,v])=>
+`<p>${k}: ${v} responses</p>`).join("")||"No feedback yet.";
+}
+
+function displayHistory(){
+let data=getData();
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=data.filter(x=>
+(x.name||"").toLowerCase().includes(q)||
+(x.category||"").toLowerCase().includes(q)||
+(x.message||"").toLowerCase().includes(q)
+);
+
+document.getElementById("historyList").innerHTML=
+filtered.slice().reverse().map(x=>
+`<div class="feedback">
+<b>${escapeHTML(x.name||"Student")}</b><br>
+Category: ${escapeHTML(x.category||"")}<br>
+Rating: ${x.rating||"Not rated"} ⭐<br>
+${escapeHTML(x.message||"")}<br>
+<small>${escapeHTML(x.date||"")}</small>
+</div>`).join("")||"No feedback found.";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function downloadCSV(){
+let data=getData();
+if(!data.length){
+alert("No feedback to download.");
+return;
+}
+let keys=["name","reg","email","dept","year","category","rating","message","date"];
+let csv=[keys.join(","),...data.map(x=>
+keys.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(",")
+)].join("\n");
+
+let blob=new Blob(["\uFEFF"+csv],{type:"text/csv"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="SRM_Feedback.csv";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function clearHistory(){
+if(confirm("Delete all saved feedback from this browser?")){
+localStorage.removeItem("srmFeedback");
+updateDashboard();
+displayHistory();
+}
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>
